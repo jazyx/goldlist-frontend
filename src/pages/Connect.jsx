@@ -137,8 +137,8 @@ export const Connect = () => {
     : [ null, "selected" ]
 
   const [ type, src, alt ] = (showPassword)
-    ? [ "text", "/open.svg", "open" ]
-    : [ "password", "/shut.svg", "shut" ]
+    ? [ "text", "/icons/open.svg", "open" ]
+    : [ "password", "/icons/shut.svg", "shut" ]
 
   const disabled = !details.user_name || !details.password
 

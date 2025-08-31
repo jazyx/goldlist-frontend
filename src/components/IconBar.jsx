@@ -44,7 +44,7 @@ export const IconBar = ({ icons }) => {
           to="/"
           title={t("sign.connect")}
         >
-          <img src="/login.svg" alt="Login" />
+          <img src="/icons/login.svg" alt="Login" />
         </Link>
       ),
     about: () => (
@@ -54,7 +54,7 @@ export const IconBar = ({ icons }) => {
           to="/about"
           title={t("about.title")}
         >
-          <img src="/about.svg" alt="About" />
+          <img src="/icons/about.svg" alt="About" />
         </Link>
       ),
     i18n: () => (

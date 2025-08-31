@@ -1,0 +1,45 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="0 0 100 100"
+  stroke="#888"
+>
+  <g
+    transform-origin="50 50"
+  >
+    <path
+      fill="#999"
+      d="
+        M 50 57
+        l 21 -25
+        v 25
+        h 21
+        v -56
+        h -21
+        l -21 25
+        l -21 -25
+        h -21
+        v 56
+        h 21
+        v -25
+        z
+      "
+    />
+    <path
+      fill="#777"
+      d="
+        M 50 57
+        l 21 -25
+        v 25
+        h 21
+        l -42 42
+        l -42 -42
+        h 21
+        v -25
+        z
+      "
+
+    />
+    
+  </g>
+</svg>

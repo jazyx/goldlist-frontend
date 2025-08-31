@@ -96,19 +96,19 @@ export const Menu = () => {
       <ul id="menu-contents">
         {path !== "add" && path !== "rev" && (
           <li className="button" data-name="back" onClick={setDestination}>
-            <img src="/files.svg" alt="" />
+            <img src="/icons/files.svg" alt="" />
             <span>{t("use-method")}</span>
           </li>
         )}
         {path !== "about" && (
           <li className="button" data-name="about" onClick={setDestination}>
-            <img src="/about.svg" alt="about" />
+            <img src="/icons/about.svg" alt="about" />
             <span>{t("about.title")}</span>
           </li>
         )}
         {path !== "profile" && (
           <li className="button" data-name="profile" onClick={setDestination}>
-            <img src="/profile.svg" alt="profil" />
+            <img src="/icons/profile.svg" alt="profil" />
             <span>{profile}</span>
           </li>
         )}
@@ -120,7 +120,7 @@ export const Menu = () => {
         )}
         {path !== "/" && (
           <li className="button" data-name="logout" onClick={setDestination}>
-            <img src="/login.svg" alt="logout" />
+            <img src="/icons/login.svg" alt="logout" />
             <span>{t("sign.logout")}</span>
           </li>
         )}
