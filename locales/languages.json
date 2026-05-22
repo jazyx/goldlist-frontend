@@ -1,0 +1,18 @@
+{
+  "en": {
+    "name": "English",
+    "flag": "/flags/en-GB.png"
+  },
+  "fr": {
+    "name": "Français",
+    "flag": "/flags/fr-FR.png"
+  },
+  "ru": {
+    "name": "Русский",
+    "flag": "/flags/ru.png"
+  },
+  "jp": {
+    "name": "日本語",
+    "flag": "/flags/jp.png"
+  }
+}
