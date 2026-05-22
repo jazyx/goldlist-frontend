@@ -242,6 +242,7 @@ export const UserProvider = ({ children }) => {
     return { path, index }
   }
 
+  
   const getActive = (forceNull) => {
     const { path, index } = getPathAndIndex()
 
@@ -788,7 +789,17 @@ export const UserProvider = ({ children }) => {
     // Check if element is a `text` item followed by an editable
     // `hint` item
     let next = element.nextElementSibling
-    let target = (next?.tagName === "TEXTAREA" ? next : null)
+    let target = ( next?.tagName === "TEXTAREA"
+                || next?.tagName === "DIV"
+                 )
+      ? next
+      : null
+
+    if (target && target.classList.contains("hint")) {
+      target = target.querySelector("textarea")
+    } else {
+      target = null
+    }
 
     if (!target) {
       // Check with each younger sibling of element's parent if
@@ -808,6 +819,7 @@ export const UserProvider = ({ children }) => {
     if (target) {
       scrollIntoView({ target })
       target.focus()
+      target.select()
     }
   }
 

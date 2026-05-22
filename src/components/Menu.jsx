@@ -144,7 +144,7 @@ export const Menu = () => {
         className="menu"
         onClick={toggleOpen}
       >
-        <img src="/goldlist.png" alt="icon" />
+        <img src="/icons/goldlist.png" alt="icon" />
       </button>
       {items}
     </div>

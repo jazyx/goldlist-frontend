@@ -27,6 +27,7 @@ import { TextArea } from './TextArea'
 import { Hint } from './Hint'
 import { CheckSlider } from './CheckSlider'
 import { GreenCircle } from './GreenCircle'
+import { Markdownable } from './Markdownable'
 
 
 
@@ -459,7 +460,7 @@ export const Review = ({
             autoCapitalize={autoCapitalize}
           />
         }
-        <Hint hint={(showHint || sneakPreview) && hint} />
+        <Markdownable hint={(showHint || sneakPreview) && hint} />
       </div>
       <div
         className="control back"

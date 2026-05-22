@@ -510,6 +510,34 @@ div#phrases {
     counter-increment: number;
     overflow: hidden;
 
+    /* <<< NEW */
+    & div.hint {
+      & .html,
+      & p {
+        /* position: relative; */
+        background-color: var(--white);
+        color: var(--dark);
+        height: var(--space);
+      }
+
+      & textarea {
+        position: absolute;
+        background-color: transparent;
+        color: transparent;
+        pointer-events: none;
+
+        &:focus {
+          caret-color: black;
+          pointer-events: all;
+        }
+
+        &:empty {
+          color: black; /* So that placeholder is visible */
+        }
+      }
+    }
+    /* NEW >>> */
+
     & div.number,
     & div.button {
       display: flex;
@@ -539,6 +567,10 @@ div#phrases {
 
     & div.desk {
       flex: 1;
+      /* <<< NEW */
+      width: 100px;
+      position: relative;
+      /* NEW >>> */
     }
 
     & textArea {
@@ -601,6 +633,23 @@ div#phrases {
       }
   }
 }
+
+/* <<< NEW */
+div.phrase,
+div.review {
+  & div.html {
+    height: var(--space);
+  }
+  img {
+    height: calc(100% + var(--slim) * 2);
+    float: left;
+    margin: calc(var(--slim) * -1);
+    margin-right: var(--gap);
+    pointer-events: all;
+    cursor: pointer;
+  }
+}
+/* NEW >>> */
 
 #reviews {
   counter-set: phraseCounter;

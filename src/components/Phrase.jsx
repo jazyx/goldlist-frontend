@@ -6,6 +6,7 @@ import { useContext } from 'react'
 import { useTranslation } from "react-i18next";
 import { UserContext } from '../contexts'
 import { TextArea } from './TextArea'
+import { Markdownable } from './Markdownable';
 
 
 export const Phrase = ({ _id, text, hint, db, saving }) => {
@@ -62,15 +63,21 @@ export const Phrase = ({ _id, text, hint, db, saving }) => {
     ? null
     : "altered"
 
+  // const hintClass = (hint === db.hint)
+  //   ? null
+  //   : (text)
+  //     ? "altered" // light red? if text and unsaved hint?
+  //     : "hinted"  // grey if hint but no text
+
   const hintClass = (hint === db.hint)
-    ? null
+    ? "hint"
     : (text)
-      ? "altered"
-      : "hinted"
+      ? "hint altered" // light red? if text and unsaved hint?
+      : "hint hinted"  // grey if hint but no text
 
   const buttonClass = (saving)
     ? "saving"
-    : (textClass || (text && hintClass))
+    : (textClass || (text && hint !== db.hint))
       ? "altered"   // only if text exists and is altered
       : (text)
         ? "saved" // text is like db, but hint may be missing
@@ -79,6 +86,7 @@ export const Phrase = ({ _id, text, hint, db, saving }) => {
 
   const sharedProps = {
     onChange,
+    onKeyDown: tabNextOnEnter,
     onFocus: scrollIntoView,
     spellCheck: false
   }
@@ -107,15 +115,13 @@ export const Phrase = ({ _id, text, hint, db, saving }) => {
           text={text}
           className={textClass}
           placeholder={placeholder.text}
-          onKeyDown={tabNextOnEnter}
           { ...sharedProps }
         />
-        <TextArea
-          name="hint"
-          text={hint}
+        <Markdownable
+          hint={hint}
+          editable={true}
           className={hintClass}
           placeholder={placeholder.hint}
-          onKeyDown={onKeyDown}
           { ...sharedProps }
         />
       </div>
